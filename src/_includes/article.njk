@@ -1,0 +1,22 @@
+---
+layout: base.njk
+---
+<div class="wrap article-layout">
+    {% if toc %}
+    <nav class="toc" aria-label="On this page">
+        <details open>
+            <summary>On this page</summary>
+            <ul>
+                {% for item in toc %}
+                <li><a href="#{{ item.id }}">{{ item.label }}</a></li>
+                {% endfor %}
+            </ul>
+        </details>
+    </nav>
+    {% endif %}
+    <article class="prose">
+        <h1>{{ title }}</h1>
+        {% if updated %}<p class="updated">Last updated {{ updated }}</p>{% endif %}
+        {{ content | safe }}
+    </article>
+</div>

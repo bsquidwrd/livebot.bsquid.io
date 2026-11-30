@@ -1,22 +1,22 @@
 {
   "name": "livebot.bsquid.io",
   "version": "1.0.0",
-  "description": "",
-  "main": "particles.js",
+  "private": true,
+  "description": "Website for Live Bot",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "npx @11ty/eleventy",
+    "start": "npx @11ty/eleventy --serve"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/bsquidwrd/livebot.bsquid.io.git"
   },
-  "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/bsquidwrd/livebot.bsquid.io/issues"
   },
   "homepage": "https://github.com/bsquidwrd/livebot.bsquid.io#readme",
-  "dependencies": {
-    "http-server": "^14.1.0"
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
   }
 }
