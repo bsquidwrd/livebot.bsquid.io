@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% if title %}{{ title }} | {% endif %}Live Bot</title>
+        <meta name="description" content="{{ description }}">
+        <meta name="author" content="bsquidwrd">
+        {% if redirect %}<meta http-equiv="Refresh" content="0; url='{{ redirect }}'">{% endif %}
+
+        <meta property="og:site_name" content="Live Bot">
+        <meta property="og:title" content="{{ title or 'Live Bot' }}">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://livebot.bsquid.io{{ page.url }}">
+        <meta property="og:image" content="https://livebot.bsquid.io/img/avatar.png">
+        <meta property="og:image:alt" content="Live Bot logo">
+        <meta property="og:description" content="{{ description }}">
+        <meta name="twitter:card" content="summary">
+        <meta name="theme-color" content="#f6f4fb" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#17121f" media="(prefers-color-scheme: dark)">
+
+        <link rel="icon" type="image/png" href="/img/avatar.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+        <link rel="stylesheet" href="/css/style.css">
+
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-9C7KN8TT0T"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-9C7KN8TT0T');
+        </script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-header">
+            <div class="wrap site-header__inner">
+                <a class="brand" href="/">
+                    <img src="/img/avatar.png" alt="" width="36" height="36">
+                    <span>Live Bot</span>
+                </a>
+                <nav class="site-nav" aria-label="Main">
+                    <a href="/docs">Docs</a>
+                    <a class="site-nav__extra" href="/support">Support</a>
+                    <a class="site-nav__extra" href="/github">GitHub</a>
+                    <a class="button button--small" href="/invite">Add to Discord</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main">
+            {{ content | safe }}
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap site-footer__inner">
+                <nav aria-label="Footer">
+                    <a href="/terms">Terms of Service</a>
+                    <a href="/privacy">Privacy Policy</a>
+                    <a href="/support">Support server</a>
+                    <a href="/github">Source code</a>
+                </nav>
+                <p>A free hobby project by <a href="https://github.com/bsquidwrd">bsquidwrd</a>.</p>
+            </div>
+        </footer>
+    </body>
+</html>

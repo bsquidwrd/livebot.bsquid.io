@@ -1,0 +1,99 @@
+---
+layout: base.njk
+permalink: /index.html
+description: Live Bot posts in your Discord server when a Twitch streamer goes live, and updates the post when the stream ends.
+---
+<section class="wrap hero">
+    <div class="hero__text">
+        <h1>Post in Discord the moment a Twitch stream starts.</h1>
+        <p class="lede">Pick a streamer and a channel. Live Bot posts when they go live, mentions the roles you choose, and updates the post when the stream ends.</p>
+        <div class="actions">
+            <a class="button" href="/invite">Add to Discord</a>
+            <a class="button button--quiet" href="/docs">Read the docs</a>
+        </div>
+        <p class="hero__note">Free to use, and the source is <a href="/github">on GitHub</a>.</p>
+    </div>
+
+    <figure class="discord" aria-label="Example notification posted by Live Bot">
+        <input class="discord__state" type="radio" name="stream-state" id="state-live" checked>
+        <input class="discord__state" type="radio" name="stream-state" id="state-ended">
+        <div class="discord__tabs">
+            <label for="state-live">While live</label>
+            <label for="state-ended">After the stream</label>
+        </div>
+
+        <div class="discord__message">
+            <img class="discord__avatar" src="/img/avatar.png" alt="" width="40" height="40">
+            <div class="discord__body">
+                <p class="discord__meta">
+                    <span class="discord__name">Live Bot</span>
+                    <span class="discord__tag">APP</span>
+                    <span class="discord__time">Today at 7:02 PM</span>
+                </p>
+                <p class="discord__content">
+                    <span class="discord__mention">@Stream Alerts</span> bsquidwrd is live and playing Software and Game Development! <span class="discord__link">https://twitch.tv/bsquidwrd</span>
+                </p>
+
+                <div class="embed">
+                    <div class="embed__main">
+                        <p class="embed__author"><span class="embed__author-icon" aria-hidden="true">b</span>bsquidwrd</p>
+                        <p class="embed__description">Rebuilding the Live Bot website</p>
+                        <dl class="embed__fields">
+                            <div>
+                                <dt>Game</dt>
+                                <dd>Software and Game Development</dd>
+                            </div>
+                            <div>
+                                <dt>Stream</dt>
+                                <dd><span class="discord__link">https://twitch.tv/bsquidwrd</span></dd>
+                            </div>
+                            <div class="embed__status">
+                                <dt>Status</dt>
+                                <dd>Offline 2 minutes ago</dd>
+                            </div>
+                        </dl>
+                        <p class="embed__footer">Stream start time &bull; Today at 7:02 PM</p>
+                    </div>
+                    <span class="embed__thumb" aria-hidden="true">b</span>
+                </div>
+            </div>
+        </div>
+        <figcaption class="discord__caption">
+            <span class="caption-live">The post goes up as soon as the stream starts.</span>
+            <span class="caption-ended">When the stream ends, the same post turns grey and shows when it went offline.</span>
+        </figcaption>
+    </figure>
+</section>
+
+<section class="wrap section">
+    <h2>Set it up in three steps</h2>
+    <ol class="steps">
+        <li>
+            <h3>Add the bot to your server</h3>
+            <p>Use <a href="/invite">Add to Discord</a> and pick your server. You need the Manage Server permission there.</p>
+        </li>
+        <li>
+            <h3>Create a monitor</h3>
+            <p>Run <code>/monitor create</code> with the streamer's Twitch profile URL and the channel to post in. You can add a custom message and up to two roles to mention.</p>
+        </li>
+        <li>
+            <h3>Let it post</h3>
+            <p>Live Bot posts when the stream starts and edits that post when it ends. Use <code>/monitor list</code> to see every monitor on the server.</p>
+        </li>
+    </ol>
+</section>
+
+<section class="wrap section section--split">
+    <div>
+        <h2>Write your own message</h2>
+        <p>Set a message per monitor, or a server-wide default with <code>/config</code>. These placeholders are filled in when the bot posts.</p>
+        <p class="muted">The default message is<br><code class="template">{role} {name} is live and playing {game}! {url}</code></p>
+    </div>
+    <dl class="placeholders">
+        <div><dt><code>{name}</code></dt><dd>The streamer's display name</dd></div>
+        <div><dt><code>{game}</code></dt><dd>The game or category they're streaming</dd></div>
+        <div><dt><code>{title}</code></dt><dd>The stream title</dd></div>
+        <div><dt><code>{url}</code></dt><dd>A link to the stream</dd></div>
+        <div><dt><code>{role}</code></dt><dd>The roles to mention</dd></div>
+    </dl>
+</section>

@@ -1,0 +1,68 @@
+---
+layout: article.njk
+permalink: /privacy.html
+title: Privacy Policy
+description: Privacy Policy for Live Bot
+updated: November 30, 2026
+toc:
+  - id: stores
+    label: What the bot stores
+  - id: reads
+    label: What it reads but does not store
+  - id: logs
+    label: Logs
+  - id: sharing
+    label: Who else sees anything
+  - id: deletion
+    label: When data is deleted
+---
+<p>Live Bot posts in your Discord server when a Twitch streamer goes live. To do that it keeps a small amount of information about your server, the streamers you monitor, and the notifications it sends. This page lists all of it.</p>
+
+<h2 id="stores">What the bot stores</h2>
+
+<h3>Discord servers</h3>
+<ul>
+    <li>Server ID, name, and icon URL</li>
+    <li>ID and name of each channel the bot posts in</li>
+    <li>Server settings from <code>/config</code>: default message, default channel, and the IDs of the mention, monitor, and admin roles</li>
+</ul>
+
+<h3>Stream monitors</h3>
+<ul>
+    <li>Which streamer is monitored, in which channel</li>
+    <li>The custom notification message</li>
+    <li>IDs of the roles to mention</li>
+</ul>
+
+<h3>Twitch streamers and games</h3>
+<ul>
+    <li>Streamer ID, username, display name, profile URL, and avatar URL</li>
+    <li>Game ID, name, and box art URL</li>
+</ul>
+<p>All of this is public information from the Twitch API.</p>
+
+<h3>Notification history</h3>
+<p>Each time the bot posts a notification it saves a record of it: the streamer, the stream's title, start time, thumbnail and URL, the game, the server, channel and role it posted to (IDs and names), the Discord message ID, the message text, whether it posted, and when the stream went offline. The bot uses these records to update the message when a stream ends and to avoid posting the same stream twice. <strong>Records older than 30 days are deleted automatically.</strong></p>
+
+<h2 id="reads">What the bot reads but does not store</h2>
+<p>If your server sets a monitor role, the bot watches the Discord presence of members with that role. When one of them starts streaming on Twitch, the bot creates a monitor for their Twitch account. It does not save Discord user IDs or presence data to its database.</p>
+
+<h2 id="logs">Logs</h2>
+<p>The bot writes operational logs to <a href="https://www.datadoghq.com" target="_blank" rel="noopener noreferrer">Datadog</a> so I can find and fix problems. Logs can include server names and IDs, channel names, streamer names, and the Discord username and ID of whoever creates, edits, or deletes a monitor. Datadog deletes logs after 30 days, and no copies are archived anywhere else. I do not use them for anything else.</p>
+
+<h2 id="sharing">Who else sees anything</h2>
+<ul>
+    <li>Bot listing sites (top.gg, discords.com, discord.bots.gg, bots.ondiscord.xyz, discordbotlist.com) receive the total number of servers the bot is in. Nothing about any one server.</li>
+    <li>This website uses Google Analytics to count visits.</li>
+</ul>
+<p>I do not sell or share your data with anyone else.</p>
+
+<h2 id="deletion">When data is deleted</h2>
+<ul>
+    <li><strong>Removing the bot from a server</strong> deletes that server's settings, monitors, channels, and role mentions right away. Its notification history ages out within 30 days.</li>
+    <li><strong>Deleting a monitor</strong>, or the channel it posts in, deletes the monitor and its role mentions.</li>
+    <li><strong>Deleting a role</strong> removes it from every monitor that mentions it.</li>
+    <li>Streamer and game records are kept, since they hold only public Twitch information shared across servers.</li>
+</ul>
+
+<p class="callout">To have your data removed, or to ask about any of this, reach out via the <a href="/support" target="_blank" rel="noopener noreferrer">support server</a>.</p>
